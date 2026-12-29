@@ -6,7 +6,6 @@ except ImportError:
 
 
 DATE_FORMAT = '%Y-%m-%d'
-DATE_ISO_FORMAT = '%Y-%m-%dT%H:%M:%S'
 
 
 def to_minutes(duration):
@@ -16,9 +15,10 @@ def to_minutes(duration):
 
 
 def to_timestamp(date):
-    if date.tzinfo is None:
-        return date.strftime(DATE_ISO_FORMAT)
-    return date.strftime(DATE_ISO_FORMAT) + date.tzinfo.tzname(date)
+    stamp = date.replace(microsecond=0).isoformat()
+    if stamp.endswith('+00:00'):
+        return stamp[:-6] + 'Z'
+    return stamp
 
 
 class FrabXmlExporter:
