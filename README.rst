@@ -24,6 +24,15 @@ can be specified with a ``-f`` argument. Possible values are:
 * ``ical``: iCalendar-compatible ics file.
 * ``xcal``: xCal file, not sure what for.
 
+To export the same merged schedule in several formats, repeat ``-f`` and
+``-o`` in matching order::
+
+    schedule_convert input.xml -f xml -o schedule.xml -f ical -o schedule.ics
+
+Each format needs its own destination. Use ``-o -`` once to write one
+format to standard output. With no output options the default is still
+XML on standard output. Use ``--landing`` separately for a landing page.
+
 Input Formats
 -------------
 
